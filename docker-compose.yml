@@ -1,0 +1,62 @@
+# Try locally:  cp .env.example .env  ->  docker compose up --build
+# Open http://localhost:8000
+# For a real server: put an HTTPS reverse proxy in front, set real values in
+# .env and remove the local-only overrides marked below.
+
+x-app: &app
+  build: .
+  restart: unless-stopped
+  env_file:
+    - .env
+  environment: &app-env
+    DJANGO_SETTINGS_MODULE: config.settings.production
+    DATABASE_URL: postgres://${DB_USER:-postgres}:${DB_PASSWORD:-postgres}@db:5432/${DB_NAME:-recruitment_ats}
+    REDIS_URL: redis://redis:6379
+    DB_HOST: db
+    DB_PORT: "5432"
+    SITE_URL: ${SITE_URL:-http://localhost:8000}
+    DEFAULT_FROM_EMAIL: ${DEFAULT_FROM_EMAIL:-noreply@example.com}
+    # Local-only overrides: print emails to the log, allow plain http.
+    EMAIL_BACKEND: ${EMAIL_BACKEND:-django.core.mail.backends.console.EmailBackend}
+    DJANGO_SECURE_SSL_REDIRECT: ${DJANGO_SECURE_SSL_REDIRECT:-False}
+  volumes:
+    - media_data:/app/media
+  depends_on:
+    db:
+      condition: service_healthy
+    redis:
+      condition: service_started
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-recruitment_ats}
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres} -d ${DB_NAME:-recruitment_ats}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+
+  web:
+    <<: *app
+    ports:
+      - "8000:8000"
+
+  worker:
+    <<: *app
+    entrypoint: []
+    command: ["celery", "-A", "config", "worker", "-l", "info"]
+
+volumes:
+  postgres_data:
+  media_data:
