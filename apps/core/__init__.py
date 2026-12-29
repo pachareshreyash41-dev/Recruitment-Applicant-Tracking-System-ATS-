@@ -1,0 +1,1 @@
+"""Code shared by every other app: base models, roles, mixins, helpers."""
