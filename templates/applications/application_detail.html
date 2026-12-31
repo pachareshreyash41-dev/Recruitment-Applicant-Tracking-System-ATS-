@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Application | Recruitment ATS{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <h2 class="fw-bold mb-0">Application #{{ application.pk }}</h2>
+  <div class="d-flex flex-wrap gap-2"><a href="{% url 'applications:update' application.pk %}" class="btn btn-outline-secondary">Edit</a><a href="{% url 'applications:delete' application.pk %}" class="btn btn-outline-danger">Delete</a></div>
+</div>
+<div class="card border-0 shadow-sm mb-4"><div class="card-header bg-white fw-bold">Details</div><div class="card-body"><dl class="row mb-0"><dt class="col-sm-4 text-muted fw-normal">Candidate</dt><dd class="col-sm-8"><a href="{% url 'candidates:detail' application.candidate.pk %}">{{ application.candidate }}</a></dd>
+<dt class="col-sm-4 text-muted fw-normal">Email</dt><dd class="col-sm-8">{{ application.candidate.email }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Job</dt><dd class="col-sm-8"><a href="{% url 'jobs:detail' application.job.slug %}">{{ application.job.title }}</a></dd>
+<dt class="col-sm-4 text-muted fw-normal">Status</dt><dd class="col-sm-8">{{ application.status }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Applied</dt><dd class="col-sm-8">{{ application.applied_at|date:"d M Y, H:i" }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Source</dt><dd class="col-sm-8">{{ application.get_source_display }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Expected salary</dt><dd class="col-sm-8">{{ application.expected_salary|default:"-" }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Assigned to</dt><dd class="col-sm-8">{{ application.assigned_to|default:"-" }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Rating</dt><dd class="col-sm-8">{{ application.rating|default:"-" }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Recruiter notes</dt><dd class="col-sm-8">{{ application.recruiter_notes|default:"-"|linebreaksbr }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Cover letter</dt><dd class="col-sm-8">{{ application.cover_letter|default:"-"|linebreaksbr }}</dd>
+</dl></div></div>
+<div class="card border-0 shadow-sm mb-4"><div class="card-header bg-white fw-bold">Change status</div><div class="card-body"><form method="post" action="{% url 'applications:status' application.pk %}" class="d-flex gap-2">{% csrf_token %}<select name="status" class="form-select">{% for value, label in application.Status.choices %}<option value="{{ value }}" {% if value == application.status %}selected{% endif %}>{{ label }}</option>{% endfor %}</select><button class="btn btn-primary">Update status</button></form></div></div>
+<div class="card border-0 shadow-sm mb-4"><div class="card-header bg-white fw-bold">Interviews</div><div class="card-body">{% for i in application.interviews.all %}<p class="mb-1"><a href="{% url 'interviews:detail' i.pk %}">{{ i.title }}</a> - {{ i.scheduled_at|date:"d M Y, H:i" }} ({{ i.status }})</p>{% empty %}<span class="text-muted">No interviews yet.</span>{% endfor %}</div></div>
+{% endblock %}
