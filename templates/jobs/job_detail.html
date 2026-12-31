@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ job.title }} | Recruitment ATS{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <h2 class="fw-bold mb-0">{{ job.title }}</h2>
+  <div class="d-flex flex-wrap gap-2">{% if user.is_authenticated and user.pk == job.recruiter_id or user.is_staff %}<a href="{% url 'jobs:update' job.slug %}" class="btn btn-outline-secondary">Edit</a>{% if job.status != "Published" %}<form method="post" action="{% url 'jobs:publish' job.slug %}">{% csrf_token %}<button class="btn btn-success">Publish</button></form>{% endif %}{% if job.status != "Closed" %}<form method="post" action="{% url 'jobs:close' job.slug %}">{% csrf_token %}<button class="btn btn-warning">Close</button></form>{% endif %}<a href="{% url 'jobs:delete' job.slug %}" class="btn btn-outline-danger">Delete</a>{% endif %}</div>
+</div>
+<div class="card border-0 shadow-sm mb-4"><div class="card-header bg-white fw-bold">Overview</div><div class="card-body"><dl class="row mb-0"><dt class="col-sm-4 text-muted fw-normal">Status</dt><dd class="col-sm-8">{{ job.status }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Department</dt><dd class="col-sm-8">{{ job.department|default:"-" }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Category</dt><dd class="col-sm-8">{{ job.category|default:"-" }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Type</dt><dd class="col-sm-8">{{ job.employment_type }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Work mode</dt><dd class="col-sm-8">{{ job.work_mode }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Level</dt><dd class="col-sm-8">{{ job.experience_level }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Experience</dt><dd class="col-sm-8">{{ job.min_experience }}{% if job.max_experience is not None %} - {{ job.max_experience }}{% else %}+{% endif %} years</dd>
+<dt class="col-sm-4 text-muted fw-normal">Salary</dt><dd class="col-sm-8">{% if job.min_salary or job.max_salary %}{{ job.salary_currency }} {{ job.min_salary|default:"?" }} - {{ job.max_salary|default:"?" }}{% else %}-{% endif %}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Location</dt><dd class="col-sm-8">{{ job.location|default:"-" }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Openings</dt><dd class="col-sm-8">{{ job.openings }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Deadline</dt><dd class="col-sm-8">{{ job.application_deadline|date:"d M Y"|default:"-" }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Skills</dt><dd class="col-sm-8">{% for s in job.skills_list %}<span class="badge bg-primary me-1">{{ s }}</span>{% empty %}-{% endfor %}</dd>
+</dl></div></div>
+{% if job.description %}<div class="card border-0 shadow-sm mb-4"><div class="card-header bg-white fw-bold">Description</div><div class="card-body">{{ job.description|linebreaks }}</div></div>
+{% endif %}{% if job.responsibilities %}<div class="card border-0 shadow-sm mb-4"><div class="card-header bg-white fw-bold">Responsibilities</div><div class="card-body">{{ job.responsibilities|linebreaks }}</div></div>
+{% endif %}{% if job.requirements %}<div class="card border-0 shadow-sm mb-4"><div class="card-header bg-white fw-bold">Requirements</div><div class="card-body">{{ job.requirements|linebreaks }}</div></div>
+{% endif %}{% if job.qualifications %}<div class="card border-0 shadow-sm mb-4"><div class="card-header bg-white fw-bold">Qualifications</div><div class="card-body">{{ job.qualifications|linebreaks }}</div></div>
+{% endif %}{% if job.benefits %}<div class="card border-0 shadow-sm mb-4"><div class="card-header bg-white fw-bold">Benefits</div><div class="card-body">{{ job.benefits|linebreaks }}</div></div>
+{% endif %}
+{% endblock %}
