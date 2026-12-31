@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="512" height="512" viewBox="0 0 512 512">
+
+    <circle cx="256" cy="256" r="250" fill="#DBEAFE"/>
+
+    <circle cx="256" cy="180" r="90" fill="#64748B"/>
+
+    <path d="M80 460
+             C80 350 155 290 256 290
+             C357 290 432 350 432 460
+             Z"
+          fill="#64748B"/>
+</svg>
