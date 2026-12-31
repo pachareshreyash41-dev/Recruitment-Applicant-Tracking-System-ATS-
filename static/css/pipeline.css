@@ -1,0 +1,105 @@
+.pipeline-board {
+    display: flex;
+    gap: 16px;
+    padding-bottom: 16px;
+    overflow-x: auto;
+    align-items: flex-start;
+}
+
+.pipeline-column {
+    flex: 0 0 280px;
+    min-height: 450px;
+    padding: 14px;
+    background: #f1f5f9;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.pipeline-column-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.pipeline-column-title {
+    margin: 0;
+    color: var(--dark);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.pipeline-count {
+    padding: 3px 8px;
+    border-radius: 20px;
+    background: #e2e8f0;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.pipeline-cards {
+    display: flex;
+    min-height: 350px;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pipeline-card {
+    padding: 14px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    cursor: grab;
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.pipeline-card:hover {
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.09);
+}
+
+.pipeline-card.dragging {
+    opacity: 0.45;
+    transform: rotate(1deg);
+}
+
+.pipeline-column.drag-over .pipeline-cards {
+    outline: 2px dashed var(--primary);
+    outline-offset: -3px;
+    border-radius: 8px;
+    background: #eff6ff;
+}
+
+.pipeline-card-name {
+    margin-bottom: 5px;
+    color: var(--dark);
+    font-weight: 700;
+}
+
+.pipeline-card-job {
+    margin-bottom: 10px;
+    color: var(--secondary);
+    font-size: 12px;
+}
+
+.pipeline-card-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--secondary);
+    font-size: 11px;
+}
+
+.pipeline-empty {
+    padding: 25px 10px;
+    text-align: center;
+    color: var(--secondary);
+    font-size: 12px;
+}
+
+@media (max-width: 576px) {
+    .pipeline-column {
+        flex-basis: 250px;
+    }
+}
