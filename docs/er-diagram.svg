@@ -1,0 +1,82 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850">
+  <style>
+    .box { fill: #eaf2ff; stroke: #2563eb; stroke-width: 2; rx: 10; }
+    .heading { font: bold 18px Arial; fill: #1e40af; }
+    .field { font: 14px Arial; fill: #1e293b; }
+    .line { stroke: #64748b; stroke-width: 2; fill: none; }
+    .label { font: bold 13px Arial; fill: #475569; }
+    .title { font: bold 25px Arial; fill: #0f172a; }
+  </style>
+
+  <text x="600" y="35" text-anchor="middle" class="title">RECRUITMENT ATS - ER DIAGRAM</text>
+
+  <rect class="box" x="40" y="100" width="220" height="145"/>
+  <text class="heading" x="60" y="130">DEPARTMENT</text>
+  <text class="field" x="60" y="165">PK: id</text>
+  <text class="field" x="60" y="190">name</text>
+  <text class="field" x="60" y="215">description</text>
+
+  <rect class="box" x="390" y="100" width="230" height="180"/>
+  <text class="heading" x="410" y="130">JOB</text>
+  <text class="field" x="410" y="165">PK: id</text>
+  <text class="field" x="410" y="190">FK: department_id</text>
+  <text class="field" x="410" y="215">title, slug</text>
+  <text class="field" x="410" y="240">description, status</text>
+
+  <rect class="box" x="40" y="380" width="220" height="180"/>
+  <text class="heading" x="60" y="410">CANDIDATE</text>
+  <text class="field" x="60" y="445">PK: id</text>
+  <text class="field" x="60" y="470">first_name, last_name</text>
+  <text class="field" x="60" y="495">email, phone</text>
+  <text class="field" x="60" y="520">resume</text>
+
+  <rect class="box" x="390" y="380" width="230" height="180"/>
+  <text class="heading" x="410" y="410">APPLICATION</text>
+  <text class="field" x="410" y="445">PK: id</text>
+  <text class="field" x="410" y="470">FK: candidate_id</text>
+  <text class="field" x="410" y="495">FK: job_id</text>
+  <text class="field" x="410" y="520">status, applied_at</text>
+
+  <rect class="box" x="800" y="90" width="230" height="155"/>
+  <text class="heading" x="820" y="120">INTERVIEW</text>
+  <text class="field" x="820" y="155">PK: id</text>
+  <text class="field" x="820" y="180">FK: application_id</text>
+  <text class="field" x="820" y="205">scheduled_at, status</text>
+
+  <rect class="box" x="800" y="320" width="230" height="155"/>
+  <text class="heading" x="820" y="350">EVALUATION</text>
+  <text class="field" x="820" y="385">PK: id</text>
+  <text class="field" x="820" y="410">FK: application_id</text>
+  <text class="field" x="820" y="435">overall_score</text>
+  <text class="field" x="820" y="460">recommendation</text>
+
+  <rect class="box" x="800" y="570" width="230" height="155"/>
+  <text class="heading" x="820" y="600">OFFER</text>
+  <text class="field" x="820" y="635">PK: id</text>
+  <text class="field" x="820" y="660">FK: application_id</text>
+  <text class="field" x="820" y="685">salary, joining_date</text>
+
+  <rect class="box" x="390" y="660" width="230" height="130"/>
+  <text class="heading" x="410" y="690">USER</text>
+  <text class="field" x="410" y="725">PK: id</text>
+  <text class="field" x="410" y="750">username, email, role</text>
+
+  <path class="line" d="M260 170 H390"/>
+  <text class="label" x="300" y="160">1 : N</text>
+
+  <path class="line" d="M260 470 H390"/>
+  <text class="label" x="300" y="460">1 : N</text>
+
+  <path class="line" d="M505 280 V380"/>
+  <text class="label" x="515" y="335">1 : N</text>
+
+  <path class="line" d="M620 450 H700 V170 H800"/>
+  <text class="label" x="710" y="160">1 : N</text>
+
+  <path class="line" d="M620 470 H800"/>
+  <text class="label" x="700" y="460">1 : N</text>
+
+  <path class="line" d="M620 510 H700 V650 H800"/>
+  <text class="label" x="710" y="640">1 : 0..1</text>
+</svg>
