@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Candidate | Recruitment ATS{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <h2 class="fw-bold mb-0">{{ candidate.full_name }}</h2>
+  <div class="d-flex flex-wrap gap-2"><a href="{% url 'candidates:update' candidate.pk %}" class="btn btn-outline-secondary">Edit</a><a href="{% url 'candidates:resume_upload' candidate.pk %}" class="btn btn-primary">Upload resume</a><a href="{% url 'candidates:delete' candidate.pk %}" class="btn btn-outline-danger">Delete</a></div>
+</div>
+<div class="card border-0 shadow-sm mb-4"><div class="card-header bg-white fw-bold">Profile</div><div class="card-body"><dl class="row mb-0"><dt class="col-sm-4 text-muted fw-normal">Email</dt><dd class="col-sm-8">{{ candidate.email }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Phone</dt><dd class="col-sm-8">{{ candidate.phone_number|default:"-" }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Location</dt><dd class="col-sm-8">{{ candidate.city|default:"-" }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Current company</dt><dd class="col-sm-8">{{ candidate.current_company|default:"-" }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Current position</dt><dd class="col-sm-8">{{ candidate.current_position|default:"-" }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Experience</dt><dd class="col-sm-8">{{ candidate.years_of_experience }} years</dd>
+<dt class="col-sm-4 text-muted fw-normal">Current CTC</dt><dd class="col-sm-8">{{ candidate.current_ctc|default:"-" }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Expected CTC</dt><dd class="col-sm-8">{{ candidate.expected_ctc|default:"-" }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Notice period (days)</dt><dd class="col-sm-8">{{ candidate.notice_period_days|default_if_none:"-" }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Source</dt><dd class="col-sm-8">{{ candidate.source }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Notes</dt><dd class="col-sm-8">{{ candidate.notes|default:"-"|linebreaksbr }}</dd>
+</dl></div></div>
+<div class="card border-0 shadow-sm mb-4"><div class="card-header bg-white fw-bold">Resumes</div><div class="card-body"><ul class="list-unstyled mb-0">{% for resume in candidate.resumes.all %}<li><a href="{% url 'candidates:resume_download' resume.pk %}">{{ resume.original_filename }}</a> <span class="badge bg-secondary">{{ resume.status }}</span></li>{% empty %}<li class="text-muted">No resume uploaded.</li>{% endfor %}</ul></div></div>
+<div class="card border-0 shadow-sm mb-4"><div class="card-header bg-white fw-bold">Skills</div><div class="card-body">{% for item in candidate.candidate_skills.all %}<span class="badge bg-primary me-1">{{ item.skill.name }} ({{ item.proficiency }})</span>{% empty %}<span class="text-muted">No skills added.</span>{% endfor %}</div></div>
+<div class="card border-0 shadow-sm mb-4"><div class="card-header bg-white fw-bold">Experience</div><div class="card-body">{% for item in candidate.experiences.all %}<p class="mb-1"><strong>{{ item.position }}</strong>, {{ item.company }} ({{ item.start_date }} - {{ item.end_date|default:"present" }})</p>{% empty %}<span class="text-muted">None added.</span>{% endfor %}</div></div>
+<div class="card border-0 shadow-sm mb-4"><div class="card-header bg-white fw-bold">Education</div><div class="card-body">{% for item in candidate.education.all %}<p class="mb-1">{{ item.degree }}, {{ item.institution }}</p>{% empty %}<span class="text-muted">None added.</span>{% endfor %}</div></div>
+{% endblock %}
