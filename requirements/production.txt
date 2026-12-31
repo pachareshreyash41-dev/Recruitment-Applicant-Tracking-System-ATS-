@@ -1,0 +1,14 @@
+-r base.txt
+
+# WSGI Application Server
+gunicorn==23.0.0
+
+# ASGI Server
+uvicorn[standard]==0.38.0
+
+# Production Environment
+sentry-sdk==2.42.1
+
+# Static Files
+whitenoise==6.11.0
+

@@ -1,0 +1,23 @@
+-r base.txt
+
+# Debugging
+django-debug-toolbar==6.1.0
+
+# Code Formatting
+black==25.9.0
+isort==6.0.1
+
+# Linting
+flake8==7.3.0
+
+# Environment
+python-dotenv==1.1.1
+
+# Interactive Shell
+ipython==9.6.0
+
+# Database Migrations
+django-extensions==4.1
+
+# Development Server
+Werkzeug==3.1.3

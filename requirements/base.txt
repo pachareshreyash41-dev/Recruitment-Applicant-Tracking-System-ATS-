@@ -1,0 +1,43 @@
+# Django Framework
+Django==5.2.11
+
+# Environment Configuration
+python-decouple==3.8
+
+# Database
+psycopg[binary]==3.2.10
+
+# Image Processing
+Pillow==11.3.0
+
+# Forms
+django-crispy-forms==2.5
+crispy-bootstrap5==2025.6
+
+# API and Serialization
+djangorestframework==3.16.1
+
+# Filtering
+django-filter==25.2
+
+# Security
+django-cors-headers==4.9.0
+
+# PDF Generation
+reportlab==4.4.5
+
+# Excel and CSV
+openpyxl==3.1.5
+
+# Date and Time
+python-dateutil==2.9.0.post0
+
+# Static Files
+whitenoise==6.11.0
+
+# Settings (.env) support - needed by config/settings/base.py
+django-environ==0.12.0
+
+# Background tasks - needed by config/celery.py
+celery==5.5.3
+redis==6.4.0
