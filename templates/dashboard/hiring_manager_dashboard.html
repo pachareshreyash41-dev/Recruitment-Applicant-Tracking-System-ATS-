@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Recruitment ATS{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <h2 class="fw-bold mb-0">Dashboard <small class="text-muted fs-6">{{ role.label }}</small></h2>
+  <div class="d-flex flex-wrap gap-2"></div>
+</div>
+<div class="row g-3 mb-4">{% for item in stats %}<div class="col-6 col-md-3"><div class="card border-0 shadow-sm h-100"><div class="card-body"><p class="text-muted mb-1">{{ item.label }}</p><h3 class="fw-bold mb-0">{{ item.count }}</h3></div></div></div>{% endfor %}</div>
+<div class="card border-0 shadow-sm mb-4"><div class="card-header bg-white fw-bold">Quick actions</div><div class="card-body"><div class="d-flex flex-wrap gap-2"><a href="{% url 'jobs:list' %}" class="btn btn-outline-primary">Jobs</a><a href="{% url 'applications:list' %}" class="btn btn-outline-primary">Applications</a><a href="{% url 'interviews:list' %}" class="btn btn-outline-primary">Interviews</a><a href="{% url 'evaluations:list' %}" class="btn btn-outline-primary">Evaluations</a></div></div></div>
+{% endblock %}
