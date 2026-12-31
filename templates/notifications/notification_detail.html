@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Notification | Recruitment ATS{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <h2 class="fw-bold mb-0">{{ notification.title }}</h2>
+  <div class="d-flex flex-wrap gap-2"><a href="{% url 'notifications:list' %}" class="btn btn-outline-secondary">Back</a><form method="post" action="{% url 'notifications:delete' notification.pk %}">{% csrf_token %}<button class="btn btn-outline-danger">Delete</button></form></div>
+</div>
+<div class="card border-0 shadow-sm mb-4"><div class="card-body"><p>{{ notification.message|linebreaksbr }}</p>{% if notification.target_url %}<a href="{{ notification.target_url }}">Open related record</a>{% endif %}</div></div>
+{% endblock %}

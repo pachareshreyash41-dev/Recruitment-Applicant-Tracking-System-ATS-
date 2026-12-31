@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load core_tags %}
+{% block title %}Notifications | Recruitment ATS{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <h2 class="fw-bold mb-0">Notifications</h2>
+  <div class="d-flex flex-wrap gap-2"><form method="post" action="{% url 'notifications:mark_all_read' %}">{% csrf_token %}<button class="btn btn-outline-primary">Mark all read</button></form></div>
+</div>
+<div class="card border-0 shadow-sm mb-4"><div class="card-body"><form method="get" class="row g-3 align-items-end">{% for field in form %}<div class="col-md-4"><label class="form-label">{{ field.label }}</label>{{ field|bs }}</div>{% endfor %}<div class="col-md-2"><button class="btn btn-primary w-100">Filter</button></div></form></div></div>
+<div class="card border-0 shadow-sm mb-4"><div class="table-responsive"><table class="table table-hover align-middle mb-0">
+<thead class="table-light"><tr><th>Title</th><th>Type</th><th>Date</th><th>Status</th></tr></thead>
+<tbody>
+{% for n in notifications %}
+<tr><td><a href="{% url 'notifications:detail' n.pk %}">{{ n.title }}</a></td><td>{{ n.get_notification_type_display }}</td><td>{{ n.created_at|date:"d M Y, H:i" }}</td><td>{% if n.is_read %}Read{% else %}<span class="badge bg-warning text-dark">Unread</span>{% endif %}</td></tr>
+{% empty %}
+<tr><td colspan="4" class="text-center text-muted py-4">No notifications.</td></tr>
+{% endfor %}
+</tbody></table></div>{% include "partials/_pagination.html" %}</div>
+{% endblock %}
