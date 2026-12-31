@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Evaluation | Recruitment ATS{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <h2 class="fw-bold mb-0">Evaluation #{{ evaluation.pk }}</h2>
+  <div class="d-flex flex-wrap gap-2">{% if evaluation.status == "Draft" %}<a href="{% url 'evaluations:update' evaluation.pk %}" class="btn btn-outline-secondary">Edit</a><form method="post" action="{% url 'evaluations:submit' evaluation.pk %}">{% csrf_token %}<button class="btn btn-success">Submit</button></form><a href="{% url 'evaluations:delete' evaluation.pk %}" class="btn btn-outline-danger">Delete</a>{% elif evaluation.status == "Submitted" %}<a href="{% url 'evaluations:review' evaluation.pk %}" class="btn btn-primary">Review</a>{% endif %}</div>
+</div>
+<div class="card border-0 shadow-sm mb-4"><div class="card-header bg-white fw-bold">Details</div><div class="card-body"><dl class="row mb-0"><dt class="col-sm-4 text-muted fw-normal">Candidate</dt><dd class="col-sm-8">{{ evaluation.application.candidate }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Job</dt><dd class="col-sm-8">{{ evaluation.application.job.title }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Evaluator</dt><dd class="col-sm-8">{{ evaluation.evaluator.full_name }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Type</dt><dd class="col-sm-8">{{ evaluation.evaluation_type }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Status</dt><dd class="col-sm-8">{{ evaluation.status }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Technical</dt><dd class="col-sm-8">{{ evaluation.technical_score }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Communication</dt><dd class="col-sm-8">{{ evaluation.communication_score }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Problem solving</dt><dd class="col-sm-8">{{ evaluation.problem_solving_score }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Culture fit</dt><dd class="col-sm-8">{{ evaluation.culture_fit_score }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Leadership</dt><dd class="col-sm-8">{{ evaluation.leadership_score }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Overall</dt><dd class="col-sm-8">{{ evaluation.overall_score }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Recommendation</dt><dd class="col-sm-8">{{ evaluation.recommendation|default:"-" }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Strengths</dt><dd class="col-sm-8">{{ evaluation.strengths|default:"-"|linebreaksbr }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Weaknesses</dt><dd class="col-sm-8">{{ evaluation.weaknesses|default:"-"|linebreaksbr }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Comments</dt><dd class="col-sm-8">{{ evaluation.comments|default:"-"|linebreaksbr }}</dd>
+</dl></div></div>
+{% endblock %}

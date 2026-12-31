@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Evaluations | Recruitment ATS{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <h2 class="fw-bold mb-0">Evaluations</h2>
+  <div class="d-flex flex-wrap gap-2"><a href="{% url 'evaluations:create' %}" class="btn btn-primary">New evaluation</a></div>
+</div>
+<div class="row g-3 mb-4"><div class="col-6 col-md-3"><div class="card border-0 shadow-sm h-100"><div class="card-body"><p class="text-muted mb-1">Total</p><h3 class="fw-bold mb-0">{{ statistics.total }}</h3></div></div></div>
+<div class="col-6 col-md-3"><div class="card border-0 shadow-sm h-100"><div class="card-body"><p class="text-muted mb-1">Draft</p><h3 class="fw-bold mb-0">{{ statistics.draft }}</h3></div></div></div>
+<div class="col-6 col-md-3"><div class="card border-0 shadow-sm h-100"><div class="card-body"><p class="text-muted mb-1">Submitted</p><h3 class="fw-bold mb-0">{{ statistics.submitted }}</h3></div></div></div>
+<div class="col-6 col-md-3"><div class="card border-0 shadow-sm h-100"><div class="card-body"><p class="text-muted mb-1">Average score</p><h3 class="fw-bold mb-0">{{ statistics.average_score|floatformat:2 }}</h3></div></div></div>
+</div>
+<div class="card border-0 shadow-sm mb-4"><div class="card-body"><form method="get" class="row g-3 align-items-end"><div class="col-md-5"><input type="search" name="q" value="{{ search_query }}" class="form-control" placeholder="Search..."></div><div class="col-md-3"><select name="status" class="form-select"><option value="">All statuses</option>{% for value, label in status_choices %}<option value="{{ value }}" {% if selected_status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div><div class="col-md-2"><button class="btn btn-primary w-100">Filter</button></div></form></div></div>
+<div class="card border-0 shadow-sm mb-4"><div class="table-responsive"><table class="table table-hover align-middle mb-0">
+<thead class="table-light"><tr><th>Candidate</th><th>Job</th><th>Type</th><th>Evaluator</th><th>Score</th><th>Recommendation</th><th>Status</th></tr></thead>
+<tbody>
+{% for evaluation in evaluations %}
+<tr><td><a href="{% url 'evaluations:detail' evaluation.pk %}">{{ evaluation.application.candidate }}</a></td><td>{{ evaluation.application.job.title }}</td><td>{{ evaluation.evaluation_type }}</td><td>{{ evaluation.evaluator.full_name }}</td><td>{{ evaluation.overall_score }}</td><td>{{ evaluation.recommendation|default:"-" }}</td><td>{{ evaluation.status }}</td></tr>
+{% empty %}
+<tr><td colspan="7" class="text-center text-muted py-4">No evaluations found.</td></tr>
+{% endfor %}
+</tbody></table></div></div>
+{% endblock %}
