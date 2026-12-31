@@ -1,0 +1,77 @@
+[
+  {
+    "model": "candidates.candidate",
+    "pk": 1,
+    "fields": {
+      "first_name": "Aarav",
+      "last_name": "Sharma",
+      "email": "aarav.sharma@example.com",
+      "created_at": "2026-01-10T09:00:00Z",
+      "phone_number": "+919876543210",
+      "years_of_experience": 2,
+      "city": "Mumbai, India",
+      "notes": "Skills: Python, Django, REST API, PostgreSQL",
+      "updated_at": "2026-01-10T09:00:00Z"
+    }
+  },
+  {
+    "model": "candidates.candidate",
+    "pk": 2,
+    "fields": {
+      "first_name": "Priya",
+      "last_name": "Patel",
+      "email": "priya.patel@example.com",
+      "created_at": "2026-01-11T09:00:00Z",
+      "phone_number": "+919876543211",
+      "years_of_experience": 3,
+      "city": "Pune, India",
+      "notes": "Skills: Python, Machine Learning, TensorFlow, SQL",
+      "updated_at": "2026-01-11T09:00:00Z"
+    }
+  },
+  {
+    "model": "candidates.candidate",
+    "pk": 3,
+    "fields": {
+      "first_name": "Rahul",
+      "last_name": "Verma",
+      "email": "rahul.verma@example.com",
+      "created_at": "2026-01-12T09:00:00Z",
+      "phone_number": "+919876543212",
+      "years_of_experience": 1,
+      "city": "Thane, India",
+      "notes": "Skills: JavaScript, React, HTML, CSS",
+      "updated_at": "2026-01-12T09:00:00Z"
+    }
+  },
+  {
+    "model": "candidates.candidate",
+    "pk": 4,
+    "fields": {
+      "first_name": "Sneha",
+      "last_name": "Desai",
+      "email": "sneha.desai@example.com",
+      "created_at": "2026-01-13T09:00:00Z",
+      "phone_number": "+919876543213",
+      "years_of_experience": 4,
+      "city": "Navi Mumbai, India",
+      "notes": "Skills: Data Analysis, Python, Power BI, SQL",
+      "updated_at": "2026-01-13T09:00:00Z"
+    }
+  },
+  {
+    "model": "candidates.candidate",
+    "pk": 5,
+    "fields": {
+      "first_name": "Aditya",
+      "last_name": "Kulkarni",
+      "email": "aditya.kulkarni@example.com",
+      "created_at": "2026-01-14T09:00:00Z",
+      "phone_number": "+919876543214",
+      "years_of_experience": 2,
+      "city": "Bengaluru, India",
+      "notes": "Skills: Java, Spring Boot, MySQL, Microservices",
+      "updated_at": "2026-01-14T09:00:00Z"
+    }
+  }
+]

@@ -1,0 +1,52 @@
+[
+  {
+    "model": "jobs.department",
+    "pk": 1,
+    "fields": {
+      "name": "Engineering",
+      "description": "Software development, engineering, and technical operations.",
+      "created_at": "2026-01-01T09:00:00Z",
+      "updated_at": "2026-01-01T09:00:00Z"
+    }
+  },
+  {
+    "model": "jobs.department",
+    "pk": 2,
+    "fields": {
+      "name": "Human Resources",
+      "description": "Talent acquisition, employee relations, and HR operations.",
+      "created_at": "2026-01-01T09:00:00Z",
+      "updated_at": "2026-01-01T09:00:00Z"
+    }
+  },
+  {
+    "model": "jobs.department",
+    "pk": 3,
+    "fields": {
+      "name": "Marketing",
+      "description": "Digital marketing, branding, and business growth.",
+      "created_at": "2026-01-01T09:00:00Z",
+      "updated_at": "2026-01-01T09:00:00Z"
+    }
+  },
+  {
+    "model": "jobs.department",
+    "pk": 4,
+    "fields": {
+      "name": "Finance",
+      "description": "Financial planning, accounting, and financial operations.",
+      "created_at": "2026-01-01T09:00:00Z",
+      "updated_at": "2026-01-01T09:00:00Z"
+    }
+  },
+  {
+    "model": "jobs.department",
+    "pk": 5,
+    "fields": {
+      "name": "Data Science",
+      "description": "Data analytics, machine learning, and artificial intelligence.",
+      "created_at": "2026-01-01T09:00:00Z",
+      "updated_at": "2026-01-01T09:00:00Z"
+    }
+  }
+]

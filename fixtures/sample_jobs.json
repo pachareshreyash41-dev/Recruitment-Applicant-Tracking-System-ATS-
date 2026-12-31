@@ -1,0 +1,102 @@
+[
+  {
+    "model": "jobs.job",
+    "pk": 1,
+    "fields": {
+      "title": "Python Developer",
+      "slug": "python-developer",
+      "description": "Develop and maintain scalable backend applications using Python and Django.",
+      "responsibilities": "Build REST APIs, maintain backend services, write automated tests.",
+      "requirements": "Strong Python fundamentals, Django experience, and database knowledge.",
+      "department": 1,
+      "employment_type": "Full Time",
+      "work_mode": "Hybrid",
+      "experience_level": "Entry",
+      "openings": 2,
+      "location": "Mumbai, India",
+      "application_deadline": "2027-12-31",
+      "status": "Published",
+      "is_featured": true,
+      "min_salary": "300000.00",
+      "max_salary": "600000.00",
+      "created_at": "2026-01-10T09:00:00Z",
+      "updated_at": "2026-01-10T09:00:00Z",
+      "published_at": "2026-01-10T09:00:00Z"
+    }
+  },
+  {
+    "model": "jobs.job",
+    "pk": 2,
+    "fields": {
+      "title": "Machine Learning Engineer",
+      "slug": "machine-learning-engineer",
+      "description": "Design and implement machine learning models for business applications.",
+      "responsibilities": "Prepare datasets, train models, evaluate performance, and deploy ML solutions.",
+      "requirements": "Python, machine learning algorithms, NumPy, Pandas, and scikit-learn.",
+      "department": 5,
+      "employment_type": "Full Time",
+      "work_mode": "Remote",
+      "experience_level": "Mid",
+      "openings": 1,
+      "location": "Remote, India",
+      "application_deadline": "2027-12-31",
+      "status": "Published",
+      "is_featured": true,
+      "min_salary": "600000.00",
+      "max_salary": "1200000.00",
+      "created_at": "2026-01-10T09:00:00Z",
+      "updated_at": "2026-01-10T09:00:00Z",
+      "published_at": "2026-01-10T09:00:00Z"
+    }
+  },
+  {
+    "model": "jobs.job",
+    "pk": 3,
+    "fields": {
+      "title": "Frontend Developer",
+      "slug": "frontend-developer",
+      "description": "Create responsive and accessible user interfaces for web applications.",
+      "responsibilities": "Develop frontend components, integrate APIs, and optimize user experience.",
+      "requirements": "JavaScript, React, HTML5, CSS3, and responsive design.",
+      "department": 1,
+      "employment_type": "Full Time",
+      "work_mode": "Onsite",
+      "experience_level": "Entry",
+      "openings": 2,
+      "location": "Pune, India",
+      "application_deadline": "2027-12-31",
+      "status": "Published",
+      "is_featured": false,
+      "min_salary": "250000.00",
+      "max_salary": "500000.00",
+      "created_at": "2026-01-10T09:00:00Z",
+      "updated_at": "2026-01-10T09:00:00Z",
+      "published_at": "2026-01-10T09:00:00Z"
+    }
+  },
+  {
+    "model": "jobs.job",
+    "pk": 4,
+    "fields": {
+      "title": "Data Analyst",
+      "slug": "data-analyst",
+      "description": "Analyze business data and generate actionable insights for decision-making.",
+      "responsibilities": "Build reports, analyze datasets, create dashboards, and communicate findings.",
+      "requirements": "SQL, Excel, Python, Power BI, and data visualization.",
+      "department": 5,
+      "employment_type": "Full Time",
+      "work_mode": "Hybrid",
+      "experience_level": "Mid",
+      "openings": 1,
+      "location": "Navi Mumbai, India",
+      "application_deadline": "2027-12-31",
+      "status": "Published",
+      "is_featured": false,
+      "min_salary": "400000.00",
+      "max_salary": "800000.00",
+      "created_at": "2026-01-10T09:00:00Z",
+      "updated_at": "2026-01-10T09:00:00Z",
+      "published_at": "2026-01-10T09:00:00Z"
+    }
+  }
+]
