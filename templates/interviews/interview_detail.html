@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Interview | Recruitment ATS{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <h2 class="fw-bold mb-0">{{ interview.title }}</h2>
+  <div class="d-flex flex-wrap gap-2"><a href="{% url 'interviews:update' interview.pk %}" class="btn btn-outline-secondary">Edit</a>{% if interview.status != "Cancelled" and interview.status != "Completed" %}<a href="{% url 'interviews:feedback' interview.pk %}" class="btn btn-primary">Feedback</a><a href="{% url 'interviews:cancel' interview.pk %}" class="btn btn-warning">Cancel interview</a>{% endif %}<a href="{% url 'interviews:delete' interview.pk %}" class="btn btn-outline-danger">Delete</a></div>
+</div>
+<div class="card border-0 shadow-sm mb-4"><div class="card-header bg-white fw-bold">Details</div><div class="card-body"><dl class="row mb-0"><dt class="col-sm-4 text-muted fw-normal">Candidate</dt><dd class="col-sm-8">{{ interview.application.candidate }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Job</dt><dd class="col-sm-8">{{ interview.application.job.title }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Type</dt><dd class="col-sm-8">{{ interview.interview_type }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Round</dt><dd class="col-sm-8">{{ interview.round_number }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">When</dt><dd class="col-sm-8">{{ interview.scheduled_at|date:"d M Y, H:i" }} ({{ interview.duration_minutes }} min)</dd>
+<dt class="col-sm-4 text-muted fw-normal">Mode</dt><dd class="col-sm-8">{{ interview.mode }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Status</dt><dd class="col-sm-8">{{ interview.status }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Meeting link</dt><dd class="col-sm-8">{% if interview.meeting_link %}<a href="{{ interview.meeting_link }}" rel="noopener" target="_blank">{{ interview.meeting_link }}</a>{% else %}-{% endif %}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Location</dt><dd class="col-sm-8">{{ interview.location|default:"-" }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Interviewers</dt><dd class="col-sm-8">{% for p in interview.interviewers.all %}{{ p.full_name }}{% if not forloop.last %}, {% endif %}{% empty %}-{% endfor %}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Instructions</dt><dd class="col-sm-8">{{ interview.meeting_instructions|default:"-"|linebreaksbr }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Internal notes</dt><dd class="col-sm-8">{{ interview.internal_notes|default:"-"|linebreaksbr }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Cancellation reason</dt><dd class="col-sm-8">{{ interview.cancellation_reason|default:"-" }}</dd>
+</dl></div></div>
+{% if interview.feedback %}<div class="card border-0 shadow-sm mb-4"><div class="card-header bg-white fw-bold">Feedback</div><div class="card-body"><dl class="row mb-0"><dt class="col-sm-4 text-muted fw-normal">Rating</dt><dd class="col-sm-8">{{ interview.rating|default:"-" }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Recommendation</dt><dd class="col-sm-8">{{ interview.recommendation|default:"-" }}</dd>
+<dt class="col-sm-4 text-muted fw-normal">Feedback</dt><dd class="col-sm-8">{{ interview.feedback|linebreaksbr }}</dd>
+</dl></div></div>
+{% endif %}
+{% endblock %}

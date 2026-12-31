@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Interviews | Recruitment ATS{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <h2 class="fw-bold mb-0">Interviews</h2>
+  <div class="d-flex flex-wrap gap-2"><a href="{% url 'interviews:create' %}" class="btn btn-primary">Schedule interview</a></div>
+</div>
+<div class="row g-3 mb-4"><div class="col-6 col-md-3"><div class="card border-0 shadow-sm h-100"><div class="card-body"><p class="text-muted mb-1">Total</p><h3 class="fw-bold mb-0">{{ statistics.total }}</h3></div></div></div>
+<div class="col-6 col-md-3"><div class="card border-0 shadow-sm h-100"><div class="card-body"><p class="text-muted mb-1">Upcoming</p><h3 class="fw-bold mb-0">{{ statistics.upcoming }}</h3></div></div></div>
+<div class="col-6 col-md-3"><div class="card border-0 shadow-sm h-100"><div class="card-body"><p class="text-muted mb-1">Completed</p><h3 class="fw-bold mb-0">{{ statistics.completed }}</h3></div></div></div>
+<div class="col-6 col-md-3"><div class="card border-0 shadow-sm h-100"><div class="card-body"><p class="text-muted mb-1">Cancelled</p><h3 class="fw-bold mb-0">{{ statistics.cancelled }}</h3></div></div></div>
+</div>
+<div class="card border-0 shadow-sm mb-4"><div class="card-body"><form method="get" class="row g-3 align-items-end"><div class="col-md-5"><input type="search" name="q" value="{{ search_query }}" class="form-control" placeholder="Search..."></div><div class="col-md-3"><select name="status" class="form-select"><option value="">All statuses</option>{% for value, label in status_choices %}<option value="{{ value }}" {% if selected_status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div><div class="col-md-2"><button class="btn btn-primary w-100">Filter</button></div></form></div></div>
+<div class="card border-0 shadow-sm mb-4"><div class="table-responsive"><table class="table table-hover align-middle mb-0">
+<thead class="table-light"><tr><th>Title</th><th>Candidate</th><th>Job</th><th>When</th><th>Mode</th><th>Status</th></tr></thead>
+<tbody>
+{% for interview in interviews %}
+<tr><td><a href="{% url 'interviews:detail' interview.pk %}">{{ interview.title }}</a></td><td>{{ interview.application.candidate }}</td><td>{{ interview.application.job.title }}</td><td>{{ interview.scheduled_at|date:"d M Y, H:i" }}</td><td>{{ interview.mode }}</td><td><span class="badge bg-primary">{{ interview.status }}</span></td></tr>
+{% empty %}
+<tr><td colspan="6" class="text-center text-muted py-4">No interviews found.</td></tr>
+{% endfor %}
+</tbody></table></div></div>
+{% endblock %}
