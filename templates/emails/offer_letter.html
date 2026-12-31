@@ -1,0 +1,80 @@
+{% extends "emails/base_email.html" %}
+
+{% block email_title %}Employment Offer{% endblock %}
+
+{% block email_content %}
+
+<h2 style="color:#15803d; margin-top:0;">
+    Congratulations! You Have Received an Offer
+</h2>
+
+<p>Dear {{ candidate_name|default:"Candidate" }},</p>
+
+<p>
+    We are pleased to offer you the position of
+    <strong>{{ job_title|default:"Selected Position" }}</strong>
+    at our organization.
+</p>
+
+<p>
+    We were impressed by your qualifications and interview performance.
+    We believe you will be a valuable addition to our team.
+</p>
+
+<table width="100%" cellpadding="12" cellspacing="0"
+       style="background-color:#f0fdf4; border-radius:6px; margin:20px 0;">
+    <tr>
+        <td><strong>Position:</strong></td>
+        <td>{{ job_title|default:"Not specified" }}</td>
+    </tr>
+    <tr>
+        <td><strong>Department:</strong></td>
+        <td>{{ department|default:"Not specified" }}</td>
+    </tr>
+    <tr>
+        <td><strong>Employment Type:</strong></td>
+        <td>{{ employment_type|default:"Not specified" }}</td>
+    </tr>
+    <tr>
+        <td><strong>Annual Salary:</strong></td>
+        <td>{{ salary|default:"As discussed" }}</td>
+    </tr>
+    <tr>
+        <td><strong>Joining Date:</strong></td>
+        <td>{{ joining_date|default:"To be confirmed" }}</td>
+    </tr>
+    <tr>
+        <td><strong>Offer Valid Until:</strong></td>
+        <td>{{ offer_expiry_date|default:"Not specified" }}</td>
+    </tr>
+</table>
+
+{% if offer_document_url %}
+    <p>
+        You can review your offer letter here:
+        <a href="{{ offer_document_url }}" style="color:#2563eb;">
+            View Offer Letter
+        </a>
+    </p>
+{% endif %}
+
+<p>
+    Please review the offer details and respond before the stated
+    expiry date.
+</p>
+
+{% if acceptance_instructions %}
+    <p><strong>Acceptance Instructions:</strong></p>
+    <p>{{ acceptance_instructions }}</p>
+{% endif %}
+
+<p>
+    We look forward to welcoming you to our team.
+</p>
+
+<p>
+    Best regards,<br>
+    <strong>Human Resources Department</strong>
+</p>
+
+{% endblock %}

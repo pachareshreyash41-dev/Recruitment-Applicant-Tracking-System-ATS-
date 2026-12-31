@@ -1,0 +1,70 @@
+{% extends "emails/base_email.html" %}
+
+{% block email_title %}Interview Invitation{% endblock %}
+
+{% block email_content %}
+
+<h2 style="color:#15803d; margin-top:0;">
+    You Are Invited for an Interview!
+</h2>
+
+<p>Hello {{ candidate_name|default:"Candidate" }},</p>
+
+<p>
+    Congratulations! We are pleased to invite you for an interview
+    for the following position.
+</p>
+
+<table width="100%" cellpadding="12" cellspacing="0"
+       style="background-color:#f0fdf4; border-radius:6px; margin:20px 0;">
+    <tr>
+        <td><strong>Position:</strong></td>
+        <td>{{ job_title|default:"Not specified" }}</td>
+    </tr>
+    <tr>
+        <td><strong>Interview Date:</strong></td>
+        <td>{{ interview_date|default:"To be confirmed" }}</td>
+    </tr>
+    <tr>
+        <td><strong>Interview Time:</strong></td>
+        <td>{{ interview_time|default:"To be confirmed" }}</td>
+    </tr>
+    <tr>
+        <td><strong>Interview Type:</strong></td>
+        <td>{{ interview_type|default:"Not specified" }}</td>
+    </tr>
+    <tr>
+        <td><strong>Location:</strong></td>
+        <td>{{ interview_location|default:"To be confirmed" }}</td>
+    </tr>
+    <tr>
+        <td><strong>Interviewer:</strong></td>
+        <td>{{ interviewer_name|default:"Recruitment Team" }}</td>
+    </tr>
+</table>
+
+{% if meeting_link %}
+    <p>
+        <strong>Online Meeting:</strong>
+        <a href="{{ meeting_link }}" style="color:#2563eb;">
+            Join Interview
+        </a>
+    </p>
+{% endif %}
+
+{% if interview_instructions %}
+    <p><strong>Instructions:</strong></p>
+    <p>{{ interview_instructions }}</p>
+{% endif %}
+
+<p>
+    Please arrive on time and be prepared for the interview.
+    We look forward to meeting you.
+</p>
+
+<p>
+    Best regards,<br>
+    <strong>Recruitment Team</strong>
+</p>
+
+{% endblock %}

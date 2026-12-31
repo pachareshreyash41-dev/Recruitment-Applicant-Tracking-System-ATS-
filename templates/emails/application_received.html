@@ -1,0 +1,46 @@
+{% extends "emails/base_email.html" %}
+
+{% block email_title %}Application Received{% endblock %}
+
+{% block email_content %}
+
+<h2 style="color:#1e3a8a; margin-top:0;">
+    Application Received!
+</h2>
+
+<p>Hello {{ candidate_name|default:"Candidate" }},</p>
+
+<p>
+    Thank you for applying. We have successfully received your application
+    and appreciate your interest in joining our organization.
+</p>
+
+<table width="100%" cellpadding="10" cellspacing="0"
+       style="background-color:#f8fafc; border-radius:6px; margin:20px 0;">
+    <tr>
+        <td><strong>Position:</strong></td>
+        <td>{{ job_title|default:"Not specified" }}</td>
+    </tr>
+    <tr>
+        <td><strong>Application ID:</strong></td>
+        <td>{{ application_id|default:"Not available" }}</td>
+    </tr>
+    <tr>
+        <td><strong>Submitted On:</strong></td>
+        <td>{{ applied_at|default:"Not available" }}</td>
+    </tr>
+</table>
+
+<p>
+    Our recruitment team will review your application. You will receive
+    an email when there is an update regarding your application.
+</p>
+
+<p>Thank you for your interest.</p>
+
+<p>
+    Best regards,<br>
+    <strong>Recruitment Team</strong>
+</p>
+
+{% endblock %}

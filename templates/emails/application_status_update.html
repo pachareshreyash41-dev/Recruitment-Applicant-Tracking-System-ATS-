@@ -1,0 +1,52 @@
+{% extends "emails/base_email.html" %}
+
+{% block email_title %}Application Status Update{% endblock %}
+
+{% block email_content %}
+
+<h2 style="color:#1e3a8a; margin-top:0;">
+    Application Status Updated
+</h2>
+
+<p>Hello {{ candidate_name|default:"Candidate" }},</p>
+
+<p>
+    There has been an update regarding your application.
+</p>
+
+<table width="100%" cellpadding="12" cellspacing="0"
+       style="background-color:#f8fafc; border-radius:6px; margin:20px 0;">
+    <tr>
+        <td><strong>Position:</strong></td>
+        <td>{{ job_title|default:"Not specified" }}</td>
+    </tr>
+    <tr>
+        <td><strong>Previous Status:</strong></td>
+        <td>{{ previous_status|default:"Not available" }}</td>
+    </tr>
+    <tr>
+        <td><strong>Current Status:</strong></td>
+        <td style="color:#2563eb; font-weight:bold;">
+            {{ current_status|default:"Updated" }}
+        </td>
+    </tr>
+    <tr>
+        <td><strong>Updated On:</strong></td>
+        <td>{{ updated_at|default:"Not available" }}</td>
+    </tr>
+</table>
+
+{% if status_message %}
+    <p>{{ status_message }}</p>
+{% endif %}
+
+<p>
+    Please keep an eye on your email for further updates.
+</p>
+
+<p>
+    Best regards,<br>
+    <strong>Recruitment Team</strong>
+</p>
+
+{% endblock %}
