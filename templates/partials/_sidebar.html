@@ -1,0 +1,55 @@
+<aside class="bg-white border-end p-3 sidebar flex-shrink-0 text-nowrap">
+    <h6 class="text-muted text-uppercase mb-3">Main Menu</h6>
+
+    <ul class="nav nav-pills flex-column gap-2">
+
+        <li class="nav-item">
+            <a class="nav-link" href="{% url 'core:dashboard' %}">
+                <i class="bi bi-speedometer2 me-2"></i> Dashboard
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="{% url 'candidates:list' %}">
+                <i class="bi bi-person-lines-fill me-2"></i> Candidates
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="{% url 'jobs:list' %}">
+                <i class="bi bi-briefcase me-2"></i> Jobs
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="{% url 'applications:list' %}">
+                <i class="bi bi-file-earmark-text me-2"></i> Applications
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="{% url 'interviews:list' %}">
+                <i class="bi bi-calendar-event me-2"></i> Interviews
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="{% url 'evaluations:list' %}">
+                <i class="bi bi-clipboard-check me-2"></i> Evaluations
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="{% url 'notifications:list' %}">
+                <i class="bi bi-bell me-2"></i> Notifications
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="{% url 'analytics:dashboard' %}">
+                <i class="bi bi-graph-up me-2"></i> Analytics
+            </a>
+        </li>
+
+    </ul>
+</aside>
