@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}My Profile | Recruitment ATS{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <h2 class="fw-bold mb-0">My Profile</h2>
+  <div class="d-flex flex-wrap gap-2"></div>
+</div>
+<div class="card border-0 shadow-sm mb-4"><div class="card-body"><p class="text-muted">Username: {{ profile.username }} &middot; Role: {{ profile.role }} &middot; <a href="{% url 'accounts:password_change' %}">Change password</a></p><form method="post" novalidate>
+{% csrf_token %}
+{% include "partials/_form.html" %}
+<button type="submit" class="btn btn-primary">Save changes</button>
+<a href="{% url 'core:dashboard' %}" class="btn btn-outline-secondary">Cancel</a>
+</form></div></div>
+{% endblock %}
